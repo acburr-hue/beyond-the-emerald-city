@@ -3,9 +3,25 @@
 
 <head>
     <meta charset="UTF-8">
+
+    <!-- GOOGLE ANALYTICS -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W4XGW1WD20"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-W4XGW1WD20');
+</script>
+
+    <!-- META TAGS -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Discover the best of Western Washington, including coastal towns, lakes, islands, and local culture beyond Seattle.">
+
+    <meta name="keywords" content="Western Washington, Pacific Northwest, Seattle, tourism, travel destinations, Puget Sound, outdoor adventures">
+
     <title>Beyond the Emerald City | Home</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -134,27 +150,65 @@
             <section class="panel interests">
                 <h2>Recommendations by Interest</h2>
 
+                <p class="interest-intro">
+                    Select an interest to discover your next adventure.
+                </p>
+
                 <div class="interest-grid">
 
-                    <div class="interest-item">
-                        <span class="interest-icon"
-                              aria-hidden="true">&#9968;</span>
-                        <h3>Outdoor Adventures</h3>
-                    </div>
+                    <button type="button"
+                            class="interest-item"
+                            data-interest="outdoor"
+                            aria-pressed="false"
+                            aria-controls="interest-results">
 
-                    <div class="interest-item">
-                        <span class="interest-icon"
-                              aria-hidden="true">&#9835;</span>
-                        <h3>Music &amp; Local Culture</h3>
-                    </div>
+                        <span class="interest-icon" aria-hidden="true">
+                            &#9968;
+                        </span>
 
-                    <div class="interest-item">
-                        <span class="interest-icon"
-                              aria-hidden="true">&#127916;</span>
-                        <h3>Movies &amp; History</h3>
-                    </div>
+                        <span class="interest-label">
+                            Outdoor Adventures
+                        </span>
+                    </button>
+
+                    <button type="button"
+                            class="interest-item"
+                            data-interest="music"
+                            aria-pressed="false"
+                            aria-controls="interest-results">
+
+                        <span class="interest-icon" aria-hidden="true">
+                            &#9835;
+                        </span>
+
+                        <span class="interest-label">
+                            Music &amp; Local Culture
+                        </span>
+                    </button>
+
+                    <button type="button"
+                            class="interest-item"
+                            data-interest="history"
+                            aria-pressed="false"
+                            aria-controls="interest-results">
+
+                        <span class="interest-icon" aria-hidden="true">
+                            &#127916;
+                        </span>
+
+                        <span class="interest-label">
+                            Movies &amp; History
+                        </span>
+                    </button>
 
                 </div>
+
+                <div id="interest-results"
+                     class="interest-results"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
             </section>
 
             <!-- TRAVEL VIDEO -->
@@ -208,5 +262,9 @@
     </footer>
 
 </div>
+
+<!-- INTERACTIVE RECOMMENDATIONS JAVASCRIPT -->
+<script src="script.js"></script>
+
 </body>
 </html>

@@ -3,6 +3,7 @@
    CSS STYLESHEET
 ===================================== */
 
+
 /* WEBSITE COLOR PALETTE */
 
 :root {
@@ -12,6 +13,7 @@
     --secondary: #D8F2E9;
     --accent: #51C9C2;
 }
+
 
 /* GENERAL STYLES */
 
@@ -35,9 +37,8 @@ body {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
 }
 
-/* =====================================
-   HEADER
-===================================== */
+
+/* HEADER */
 
 header {
     background-color: var(--secondary);
@@ -80,9 +81,8 @@ header {
     border-radius: 5px;
 }
 
-/* =====================================
-   NAVIGATION
-===================================== */
+
+/* NAVIGATION */
 
 nav {
     background-color: var(--primary);
@@ -119,13 +119,13 @@ nav a[aria-current="page"] {
     text-decoration: underline;
 }
 
-/* =====================================
-   MAIN CONTENT
-===================================== */
+
+/* MAIN CONTENT */
 
 main {
     padding: 20px;
 }
+
 
 /* HERO IMAGE */
 
@@ -136,6 +136,7 @@ main {
     object-fit: cover;
     border-radius: 6px;
 }
+
 
 /* INTRODUCTION */
 
@@ -155,9 +156,8 @@ main {
     margin: 0;
 }
 
-/* =====================================
-   CONTENT LAYOUT
-===================================== */
+
+/* CONTENT LAYOUT */
 
 .top-row {
     display: grid;
@@ -185,9 +185,8 @@ main {
     margin: 0 0 12px;
 }
 
-/* =====================================
-   MUST-SEE HIGHLIGHTS
-===================================== */
+
+/* MUST-SEE HIGHLIGHTS */
 
 .highlight-grid {
     display: grid;
@@ -223,9 +222,8 @@ figure p {
     order: 3;
 }
 
-/* =====================================
-   POPULAR DESTINATIONS
-===================================== */
+
+/* POPULAR DESTINATIONS */
 
 .destinations ul {
     columns: 2;
@@ -237,9 +235,15 @@ figure p {
     margin-bottom: 12px;
 }
 
+
 /* =====================================
-   RECOMMENDATIONS BY INTEREST
+   INTERACTIVE RECOMMENDATIONS
 ===================================== */
+
+.interest-intro {
+    font-size: 0.9rem;
+    margin: 0 0 15px;
+}
 
 .interest-grid {
     display: grid;
@@ -252,6 +256,13 @@ figure p {
     padding: 12px 8px;
     border-radius: 5px;
     text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .interest-icon {
@@ -261,14 +272,74 @@ figure p {
     margin-bottom: 8px;
 }
 
-.interest-item h3 {
-    font-size: 0.9em;
-    margin: 0;
+.interest-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: bold;
 }
 
-/* =====================================
-   TRAVEL VIDEO
-===================================== */
+.interest-item:hover {
+    border-color: var(--primary);
+    background-color: #eef8f4;
+}
+
+.interest-item:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+.interest-item.active {
+    background-color: var(--text);
+    color: white;
+}
+
+.interest-item.active .interest-icon {
+    color: white;
+}
+
+.interest-results {
+    background-color: var(--background);
+    border-left: 4px solid var(--primary);
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.interest-results[hidden] {
+    display: none;
+}
+
+.interest-results h3 {
+    color: var(--text);
+    margin: 0 0 8px;
+}
+
+.interest-results p {
+    font-size: 0.9rem;
+    margin: 0 0 10px;
+}
+
+.interest-results ul {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.interest-results li {
+    margin-bottom: 8px;
+}
+
+.interest-results a {
+    color: var(--text);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.interest-results a:hover {
+    color: var(--primary);
+}
+
+
+/* TRAVEL VIDEO */
 
 .travel-video video {
     display: block;
@@ -278,9 +349,8 @@ figure p {
     border-radius: 5px;
 }
 
-/* =====================================
-   TRAVEL TIPS
-===================================== */
+
+/* TRAVEL TIPS */
 
 .travel-tips ul {
     padding-left: 20px;
@@ -291,9 +361,8 @@ figure p {
     margin-bottom: 10px;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+
+/* FOOTER */
 
 footer {
     display: flex;
@@ -311,6 +380,7 @@ footer a {
     color: var(--secondary);
     text-decoration: underline;
 }
+
 
 /* =====================================
    TABLET RESPONSIVE STYLES
@@ -331,6 +401,7 @@ footer a {
         height: 230px;
     }
 }
+
 
 /* =====================================
    MOBILE RESPONSIVE STYLES
@@ -399,111 +470,652 @@ footer a {
 }
 
 
-/* DESTINATIONS — compact travel guide */
-.destination-page { max-width: 1180px; margin: 0 auto; padding: 32px 28px 48px; }
-.destination-feature { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: stretch; border-radius: 12px; overflow: hidden; background: #f0f7f4; }
-.feature-copy { padding: clamp(24px, 4vw, 48px); align-self: center; }
-.eyebrow { font-size: .72rem; font-weight: bold; letter-spacing: .14em; color: #126b5a; margin: 0 0 12px; }
-.feature-copy h2 { font-size: clamp(2rem, 3.2vw, 3.1rem); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.035em; }
-.feature-copy > p:not(.eyebrow) { font-size: 1.05rem; margin: 0 0 24px; }
-.feature-link { display: inline-block; background: var(--primary); color: white; padding: 11px 18px; text-decoration: none; font-weight: bold; border-radius: 5px; }
-.feature-link:hover, .feature-link:focus { background: var(--text); }
-.destination-feature > img { width: 100%; height: 100%; min-height: 340px; max-height: 410px; object-fit: cover; object-position: center; display: block; }
-.destination-heading { text-align: center; margin: 44px 0 18px; }
-.destination-heading h2 { font-size: 1.9rem; margin: 0 0 6px; }
-.destination-heading p:not(.eyebrow) { margin: 0; }
-.city-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 0 34px; }
-.city-jump a { color: var(--text); padding: 8px 16px; border: 1px solid #b6d9ce; border-radius: 24px; text-decoration: none; font-weight: bold; font-size: .9rem; }
-.city-jump a:hover, .city-jump a:focus { background: var(--secondary); }
-.city-list { display: grid; gap: 30px; }
-.city-card { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 30px; align-items: center; padding: 22px; border: 1px solid #dce8e3; border-radius: 12px; background: white; scroll-margin-top: 20px; }
-.city-image-frame { width: 100%; height: 320px; overflow: hidden; border-radius: 8px; background: #f0f7f4; }
-.city-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portrait-photo .city-photo { object-fit: contain; }
-.city-card:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 42%); }
-.city-card:nth-child(even) .city-image-frame { order: 2; }
-.city-content { min-width: 0; padding: 4px 0; }
-.city-number { margin-bottom: 4px; }
-.city-content h2 { font-size: 1.85rem; line-height: 1.15; margin: 0; }
-.city-tagline { font-style: italic; color: #48746a; margin: 5px 0 12px; }
-.city-content p { margin-top: 8px; }
-.city-content h3 { font-size: 1rem; margin: 12px 0 5px; }
-.city-content ul { padding-left: 20px; margin: 0 0 14px; }
-.city-tip { background: #f0f7f4; border-left: 3px solid var(--primary); padding: 10px 12px; margin-bottom: 0; font-size: .9rem; }
+/* =====================================
+   DESTINATIONS PAGE
+===================================== */
+
+.destination-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
+
+.destination-feature {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: stretch;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f0f7f4;
+}
+
+.feature-copy {
+    padding: clamp(24px, 4vw, 48px);
+    align-self: center;
+}
+
+.eyebrow {
+    font-size: .72rem;
+    font-weight: bold;
+    letter-spacing: .14em;
+    color: #126b5a;
+    margin: 0 0 12px;
+}
+
+.feature-copy h2 {
+    font-size: clamp(2rem, 3.2vw, 3.1rem);
+    line-height: 1.12;
+    margin: 0 0 16px;
+    letter-spacing: -.035em;
+}
+
+.feature-copy > p:not(.eyebrow) {
+    font-size: 1.05rem;
+    margin: 0 0 24px;
+}
+
+.feature-link {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 11px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.feature-link:hover,
+.feature-link:focus {
+    background: var(--text);
+}
+
+.destination-feature > img {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    max-height: 410px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.destination-heading {
+    text-align: center;
+    margin: 44px 0 18px;
+}
+
+.destination-heading h2 {
+    font-size: 1.9rem;
+    margin: 0 0 6px;
+}
+
+.destination-heading p:not(.eyebrow) {
+    margin: 0;
+}
+
+.city-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 0 0 34px;
+}
+
+.city-jump a {
+    color: var(--text);
+    padding: 8px 16px;
+    border: 1px solid #b6d9ce;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: .9rem;
+}
+
+.city-jump a:hover,
+.city-jump a:focus {
+    background: var(--secondary);
+}
+
+.city-list {
+    display: grid;
+    gap: 30px;
+}
+
+.city-card {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: 30px;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid #dce8e3;
+    border-radius: 12px;
+    background: white;
+    scroll-margin-top: 20px;
+}
+
+.city-image-frame {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f0f7f4;
+}
+
+.city-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portrait-photo .city-photo {
+    object-fit: contain;
+}
+
+.city-card:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+}
+
+.city-card:nth-child(even) .city-image-frame {
+    order: 2;
+}
+
+.city-content {
+    min-width: 0;
+    padding: 4px 0;
+}
+
+.city-number {
+    margin-bottom: 4px;
+}
+
+.city-content h2 {
+    font-size: 1.85rem;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.city-tagline {
+    font-style: italic;
+    color: #48746a;
+    margin: 5px 0 12px;
+}
+
+.city-content p {
+    margin-top: 8px;
+}
+
+.city-content h3 {
+    font-size: 1rem;
+    margin: 12px 0 5px;
+}
+
+.city-content ul {
+    padding-left: 20px;
+    margin: 0 0 12px;
+}
+
+.city-content li {
+    margin-bottom: 4px;
+}
+
+.city-content a {
+    color: #126b5a;
+    font-weight: bold;
+}
+
 @media screen and (max-width: 850px) {
-    .destination-page { padding: 20px 16px 36px; }
-    .destination-feature, .city-card, .city-card:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-    .destination-feature > img { min-height: 0; height: 250px; }
-    .city-card:nth-child(even) .city-image-frame { order: 0; }
-    .city-card { gap: 16px; padding: 16px; }
-    .city-image-frame { height: clamp(220px, 48vw, 340px); }
+
+    .destination-page {
+        padding: 20px 16px 36px;
+    }
+
+    .destination-feature,
+    .city-card,
+    .city-card:nth-child(even) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .destination-feature > img {
+        min-height: 0;
+        height: 250px;
+    }
+
+    .city-card:nth-child(even) .city-image-frame {
+        order: 0;
+    }
+
+    .city-card {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .city-image-frame {
+        height: clamp(220px, 48vw, 340px);
+    }
 }
 
 
-/* LAKES & WATERFRONTS — scoped styles */
-.water-page {max-width:1180px;margin:0 auto;padding:32px 28px 48px;}
-.water-hero {position:relative;isolation:isolate;overflow:hidden;border-radius:12px;min-height:360px;display:flex;align-items:center;background:#173D36;}
-.water-hero > img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
-.water-hero::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,35,30,.92),rgba(10,35,30,.62) 48%,rgba(10,35,30,.05));z-index:-1;}
-.water-hero-copy {padding:clamp(24px,5vw,56px);max-width:620px;color:white;}
-.water-hero-copy .eyebrow {color:#D8F2E9;}
-.water-hero-copy h2 {font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 16px;}
-.water-hero-copy p:not(.eyebrow) {font-size:1.08rem;margin:0 0 24px;}
-.water-jump {margin:24px 0 40px;}
-.water-section {margin:0 0 44px;scroll-margin-top:20px;}
-.water-heading {margin-bottom:20px;}
-.water-heading .eyebrow {margin-bottom:6px;}
-.water-heading h2,.water-advice h2 {font-size:1.9rem;line-height:1.2;margin:0 0 8px;}
-.water-heading > p:last-child {margin:0;color:#48746a;}
-.water-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
-.water-grid.coast-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
-.water-card {border:1px solid #dce8e3;border-radius:10px;overflow:hidden;background:white;display:flex;flex-direction:column;min-width:0;}
-.water-card > img {display:block;width:100%;height:210px;object-fit:cover;}
-.coast-grid .water-card > img {height:250px;}
-.water-card-copy {padding:19px;display:flex;flex-direction:column;flex:1;}
-.water-card-copy h3 {font-size:1.35rem;line-height:1.2;margin:0 0 9px;}
-.water-card-copy p {font-size:.96rem;margin:0 0 16px;}
-.water-card-copy .water-tag {margin:auto 0 0;padding-top:12px;border-top:1px solid #dce8e3;color:#126b5a;font-size:.82rem;font-weight:bold;}
-.water-advice {display:grid;grid-template-columns:1.2fr 1fr;background:#f0f7f4;border-radius:12px;overflow:hidden;align-items:center;}
-.water-advice > div {padding:30px;}
-.water-advice > img {width:100%;height:100%;min-height:240px;max-height:340px;object-fit:cover;display:block;}
-@media screen and (max-width:850px) {.water-page {padding:20px 16px 36px;} .water-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .water-advice {grid-template-columns:1fr;} .water-advice > img {height:230px;min-height:0;}}
-@media screen and (max-width:600px) {.water-grid,.water-grid.coast-grid {grid-template-columns:1fr;} .water-hero {min-height:320px;} .water-card > img,.coast-grid .water-card > img {height:220px;} .water-advice > div {padding:22px;}}
+/* =====================================
+   LAKES & WATERFRONTS PAGE
+===================================== */
 
-/* ISLANDS & FERRIES — scoped styles */
-.island-page {max-width:1180px;margin:0 auto;padding:32px 28px 48px;}
-.island-hero {display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);background:#f0f7f4;border-radius:12px;overflow:hidden;align-items:center;}
-.island-hero > img {width:100%;height:380px;object-fit:cover;display:block;}
-.island-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
-.island-gallery img {width:100%;height:230px;object-fit:cover;border-radius:8px;display:block;}
-.ferry-table-wrap {overflow-x:auto;border:1px solid #dce8e3;border-radius:10px;}
-.ferry-table {width:100%;border-collapse:collapse;min-width:500px;text-align:left;}
-.ferry-table caption {text-align:left;padding:14px 16px;font-weight:bold;background:#f0f7f4;}
-.ferry-table th {background:var(--text);color:white;}
-.ferry-table th,.ferry-table td {padding:15px 16px;border-bottom:1px solid #dce8e3;}
-.ferry-table tbody tr:nth-child(even) {background:#f0f7f4;}
-.ferry-source {font-size:.86rem;color:var(--text);}
-.island-page .water-advice ul {padding-left:20px;margin:12px 0 24px;}
-@media screen and (max-width:850px) {.island-page {padding:20px 16px 36px;} .island-hero {grid-template-columns:1fr;} .island-hero > img {height:270px;} .island-gallery {grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media screen and (max-width:600px) {.island-gallery {grid-template-columns:1fr;} .island-gallery img {height:220px;} .island-hero > img {height:220px;}}
+.water-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
 
-/* CULTURE & HISTORY — scoped styles */
-.culture-page {max-width:1180px;margin:0 auto;padding:32px 28px 48px;}
-.culture-hero {position:relative;isolation:isolate;min-height:390px;display:flex;align-items:center;overflow:hidden;border-radius:12px;background:#173D36;}
-.culture-hero > img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
-.culture-hero::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,27,.96),rgba(10,30,27,.70) 50%,rgba(10,30,27,.12));z-index:-1;}
-.culture-hero-copy {padding:clamp(24px,5vw,56px);max-width:650px;color:white;}
-.culture-hero-copy .eyebrow {color:#D8F2E9;}
-.culture-hero-copy h2 {font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.035em;}
-.culture-hero-copy p:not(.eyebrow) {font-size:1.08rem;margin:0 0 24px;}
-.culture-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-24px 0 48px;}
-.culture-gallery.two {grid-template-columns:repeat(2,minmax(0,1fr));}
-.culture-gallery img {width:100%;height:210px;object-fit:cover;display:block;border-radius:8px;}
-.culture-page #heritage {scroll-margin-top:20px;}
-@media screen and (max-width:850px) {.culture-page {padding:20px 16px 36px;} .culture-hero {min-height:330px;}}
-@media screen and (max-width:600px) {.culture-gallery,.culture-gallery.two {grid-template-columns:1fr;} .culture-gallery img {height:220px;} .culture-hero {min-height:310px;}}
+.water-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 12px;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    background: #173D36;
+}
 
-/* Culture & History: keep music exhibit photographs fully visible */
+.water-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.water-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(10, 35, 30, .92),
+        rgba(10, 35, 30, .62) 48%,
+        rgba(10, 35, 30, .05));
+    z-index: -1;
+}
+
+.water-hero-copy {
+    padding: clamp(24px, 5vw, 56px);
+    max-width: 620px;
+    color: white;
+}
+
+.water-hero-copy .eyebrow {
+    color: #D8F2E9;
+}
+
+.water-hero-copy h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    margin: 0 0 16px;
+}
+
+.water-hero-copy p:not(.eyebrow) {
+    font-size: 1.08rem;
+    margin: 0 0 24px;
+}
+
+.water-jump {
+    margin: 24px 0 40px;
+}
+
+.water-section {
+    margin: 0 0 44px;
+    scroll-margin-top: 20px;
+}
+
+.water-heading {
+    margin-bottom: 20px;
+}
+
+.water-heading .eyebrow {
+    margin-bottom: 6px;
+}
+
+.water-heading h2,
+.water-advice h2 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+
+.water-heading > p:last-child {
+    margin: 0;
+    color: #48746a;
+}
+
+.water-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.water-grid.coast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.water-card {
+    border: 1px solid #dce8e3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.water-card > img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.coast-grid .water-card > img {
+    height: 250px;
+}
+
+.water-card-copy {
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.water-card-copy h3 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0 0 9px;
+}
+
+.water-card-copy p {
+    font-size: .96rem;
+    margin: 0 0 16px;
+}
+
+.water-card-copy .water-tag {
+    margin: auto 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #dce8e3;
+    color: #126b5a;
+    font-size: .82rem;
+    font-weight: bold;
+}
+
+.water-advice {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background: #f0f7f4;
+    border-radius: 12px;
+    overflow: hidden;
+    align-items: center;
+}
+
+.water-advice > div {
+    padding: 30px;
+}
+
+.water-advice > img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    max-height: 340px;
+    object-fit: cover;
+    display: block;
+}
+
+@media screen and (max-width: 850px) {
+
+    .water-page {
+        padding: 20px 16px 36px;
+    }
+
+    .water-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .water-advice {
+        grid-template-columns: 1fr;
+    }
+
+    .water-advice > img {
+        height: 230px;
+        min-height: 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .water-grid,
+    .water-grid.coast-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .water-hero {
+        min-height: 320px;
+    }
+
+    .water-card > img,
+    .coast-grid .water-card > img {
+        height: 220px;
+    }
+
+    .water-advice > div {
+        padding: 22px;
+    }
+}
+
+
+/* =====================================
+   ISLANDS & FERRIES PAGE
+===================================== */
+
+.island-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
+
+.island-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    background: #f0f7f4;
+    border-radius: 12px;
+    overflow: hidden;
+    align-items: center;
+}
+
+.island-hero > img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.island-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.island-gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.ferry-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #dce8e3;
+    border-radius: 10px;
+}
+
+.ferry-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+    text-align: left;
+}
+
+.ferry-table caption {
+    text-align: left;
+    padding: 14px 16px;
+    font-weight: bold;
+    background: #f0f7f4;
+}
+
+.ferry-table th {
+    background: var(--text);
+    color: white;
+}
+
+.ferry-table th,
+.ferry-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #dce8e3;
+}
+
+.ferry-table tbody tr:nth-child(even) {
+    background: #f0f7f4;
+}
+
+.ferry-source {
+    font-size: .86rem;
+    color: var(--text);
+}
+
+.island-page .water-advice ul {
+    padding-left: 20px;
+    margin: 12px 0 24px;
+}
+
+@media screen and (max-width: 850px) {
+
+    .island-page {
+        padding: 20px 16px 36px;
+    }
+
+    .island-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .island-hero > img {
+        height: 270px;
+    }
+
+    .island-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .island-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .island-gallery img {
+        height: 220px;
+    }
+
+    .island-hero > img {
+        height: 220px;
+    }
+}
+
+
+/* =====================================
+   CULTURE & HISTORY PAGE
+===================================== */
+
+.culture-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
+
+.culture-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #173D36;
+}
+
+.culture-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.culture-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(10, 30, 27, .96),
+        rgba(10, 30, 27, .70) 50%,
+        rgba(10, 30, 27, .12));
+    z-index: -1;
+}
+
+.culture-hero-copy {
+    padding: clamp(24px, 5vw, 56px);
+    max-width: 650px;
+    color: white;
+}
+
+.culture-hero-copy .eyebrow {
+    color: #D8F2E9;
+}
+
+.culture-hero-copy h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    margin: 0 0 16px;
+}
+
+.culture-hero-copy p:not(.eyebrow) {
+    font-size: 1.08rem;
+    margin: 0 0 24px;
+}
+
+.culture-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: -24px 0 48px;
+}
+
+.culture-gallery.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.culture-gallery img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+.culture-page #heritage {
+    scroll-margin-top: 20px;
+}
+
 .culture-page #music .water-card > img,
 .culture-page #music + .culture-gallery.two > img {
     width: 100%;
@@ -513,36 +1125,239 @@ footer a {
     object-position: center;
     background: #173D36;
 }
+
 .culture-page #music + .culture-gallery.two {
     align-items: start;
 }
 
+@media screen and (max-width: 850px) {
 
-/* TRAVEL TIPS — scoped styles */
-.tips-page {max-width:1180px;margin:0 auto;padding:32px 28px 48px;}
-.tips-hero-copy {padding:clamp(24px,4vw,48px);}
-.tips-hero-copy h2 {font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 16px;}
-.tips-hero-copy > p:not(.eyebrow) {margin:0 0 24px;}
-.tips-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
-.tips-pair article {border:1px solid #dce8e3;border-radius:10px;padding:22px;}
-.tips-pair h3,.tips-resources h3 {margin:0 0 12px;}
-.tips-pair ul {padding-left:20px;margin:0;}
-.tips-pair li {margin-bottom:8px;}
-.tips-resources {background:#f0f7f4;padding:22px;border-radius:10px;margin-top:20px;}
-.tips-resources a {display:inline-block;margin:4px 20px 4px 0;color:#126b5a;text-decoration:underline;}
-.tips-feedback {background:#f0f7f4;border-radius:12px;padding:clamp(20px,4vw,40px);scroll-margin-top:20px;}
-.tips-feedback form {display:block;margin:0;}
-.tips-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
-.tips-full {grid-column:1/-1;}
-.tips-feedback label,.tips-feedback legend {display:block;font-weight:bold;margin:0 0 6px;}
-.tips-feedback input:not([type=checkbox]),.tips-feedback select,.tips-feedback textarea {display:block;width:100%;font:inherit;color:#173D36;background:white;border:1px solid #9ab8ae;border-radius:6px;padding:12px;margin:0;}
-.tips-feedback textarea {resize:vertical;}
-.tips-feedback fieldset {border:1px solid #9ab8ae;border-radius:6px;padding:14px;margin:0;min-width:0;}
-.tips-feedback fieldset label {font-weight:normal;display:flex;align-items:center;gap:10px;margin:8px 0;}
-.tips-feedback input[type=checkbox] {width:18px;height:18px;accent-color:#16816C;margin:0;}
-.tips-feedback button {background:#16816C;color:white;border:0;border-radius:6px;padding:13px 22px;font:inherit;font-weight:bold;cursor:pointer;}
-.tips-feedback button:hover {background:#126b5a;}
-.tips-feedback :focus-visible {outline:3px solid #173D36;outline-offset:3px;}
-.tips-note {font-size:.85rem;color:#48746a;margin:18px 0;}
-@media screen and (max-width:850px) {.tips-page {padding:20px 16px 36px;}}
-@media screen and (max-width:600px) {.tips-pair,.tips-form-grid {grid-template-columns:1fr;}.tips-feedback {padding:20px;}}
+    .culture-page {
+        padding: 20px 16px 36px;
+    }
+
+    .culture-hero {
+        min-height: 330px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .culture-gallery,
+    .culture-gallery.two {
+        grid-template-columns: 1fr;
+    }
+
+    .culture-gallery img {
+        height: 220px;
+    }
+
+    .culture-hero {
+        min-height: 310px;
+    }
+}
+
+
+/* =====================================
+   TRAVEL TIPS PAGE
+===================================== */
+
+.tips-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
+
+.tips-hero-copy {
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.tips-hero-copy h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    margin: 0 0 16px;
+}
+
+.tips-hero-copy > p:not(.eyebrow) {
+    margin: 0 0 24px;
+}
+
+.tips-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tips-pair article {
+    border: 1px solid #dce8e3;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.tips-pair h3,
+.tips-resources h3 {
+    margin: 0 0 12px;
+}
+
+.tips-pair ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.tips-pair li {
+    margin-bottom: 8px;
+}
+
+.tips-resources {
+    background: #f0f7f4;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.tips-resources a {
+    display: inline-block;
+    margin: 4px 20px 4px 0;
+    color: #126b5a;
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   VISITOR FEEDBACK FORM
+===================================== */
+
+.tips-feedback {
+    background: #f0f7f4;
+    border-radius: 12px;
+    padding: clamp(20px, 4vw, 40px);
+    scroll-margin-top: 20px;
+}
+
+.tips-feedback form {
+    display: block;
+    margin: 0;
+}
+
+.tips-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.tips-full {
+    grid-column: 1 / -1;
+}
+
+.tips-feedback label,
+.tips-feedback legend {
+    display: block;
+    font-weight: bold;
+    margin: 0 0 6px;
+}
+
+.tips-feedback input:not([type=checkbox]),
+.tips-feedback select,
+.tips-feedback textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    color: #173D36;
+    background: white;
+    border: 1px solid #9ab8ae;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 0;
+}
+
+.tips-feedback textarea {
+    resize: vertical;
+}
+
+.tips-feedback fieldset {
+    border: 1px solid #9ab8ae;
+    border-radius: 6px;
+    padding: 14px;
+    margin: 0;
+    min-width: 0;
+}
+
+.tips-feedback fieldset label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+.tips-feedback input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+    accent-color: #16816C;
+    margin: 0;
+}
+
+.tips-feedback button {
+    background: #16816C;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 22px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tips-feedback button:hover {
+    background: #126b5a;
+}
+
+.tips-feedback :focus-visible {
+    outline: 3px solid #173D36;
+    outline-offset: 3px;
+}
+
+.tips-note {
+    font-size: .85rem;
+    color: #48746a;
+    margin: 18px 0;
+}
+
+
+/* FEEDBACK CONFIRMATION MESSAGE */
+
+.feedback-confirmation:not(:empty) {
+    background-color: #D8F2E9;
+    color: #173D36;
+    border-left: 4px solid #16816C;
+    border-radius: 6px;
+    padding: 18px;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* TRAVEL TIPS RESPONSIVE STYLES */
+
+@media screen and (max-width: 850px) {
+
+    .tips-page {
+        padding: 20px 16px 36px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .tips-pair,
+    .tips-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tips-feedback {
+        padding: 20px;
+    }
+}
